@@ -1,0 +1,59 @@
+name: Smart Day Image Generator
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/main.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate test image
+        run: |
+          mkdir -p images
+
+          cat > images/test.svg <<'EOF'
+          <svg xmlns="http://www.w3.org/2000/svg"
+               width="1200" height="675"
+               viewBox="0 0 1200 675">
+            <rect width="1200" height="675"
+                  fill="#2459a6"/>
+            <circle cx="600" cy="200" r="65"
+                    fill="#ffffff"/>
+            <path d="M565 200 L590 225 L635 175"
+                  fill="none" stroke="#16a34a"
+                  stroke-width="12"
+                  stroke-linecap="round"/>
+            <text x="600" y="350"
+                  text-anchor="middle"
+                  font-family="sans-serif"
+                  font-size="60" fill="white">
+              스마트한 하루
+            </text>
+            <text x="600" y="440"
+                  text-anchor="middle"
+                  font-family="sans-serif"
+                  font-size="35" fill="white">
+              이미지 자동 생성 테스트
+            </text>
+          </svg>
+          EOF
+
+      - name: Save images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate blog images"
+            git push
+          fi
