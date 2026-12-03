@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-03",
+  "image_source": "Cloudflare Workers AI / FLUX.1 Schnell",
+  "posts": {
+    "a": {
+      "title": "갤럭시 배터리 빨리 닳을 때 해결 방법",
+      "category": "스마트폰 꿀팁",
+      "points": [
+        "배터리 소모 확인",
+        "절전 모드 활용",
+        "배터리 상태 점검"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-03/a-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-03/a-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-03/a-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-03/a-body3-ai.jpg"
+      }
+    },
+    "b": {
+      "title": "겨울철 난방비 절약 방법",
+      "category": "생활비 절약",
+      "points": [
+        "실내 온도 관리",
+        "창문 단열",
+        "난방비 기록"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-03/b-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-03/b-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-03/b-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-03/b-body3-ai.jpg"
+      }
+    },
+    "voice": {
+      "title": "저금리 대환대출 보이스피싱 구별법",
+      "category": "보이스피싱",
+      "points": [
+        "의심스러운 대출 권유",
+        "공식 금융회사 확인",
+        "피해 발생 시 신고"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-03/voice-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-03/voice-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-03/voice-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-03/voice-body3-ai.jpg"
+      }
+    }
+  }
+}
