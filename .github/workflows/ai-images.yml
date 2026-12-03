@@ -1,0 +1,288 @@
+
+name: Smart Day AI Photos
+
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: '생성 날짜 (YYYY-MM-DD, 비우면 오늘)'
+        required: false
+        type: string
+  schedule:
+    - cron: '17 22 * * *'
+  push:
+    paths:
+      - '.github/workflows/ai-images.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: smart-day-images
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install image tools
+        run: |
+          python -m pip install requests Pillow
+
+      - name: Generate AI photos
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          TARGET_DAY: ${{ inputs.day }}
+        run: |
+          python <<'PY'
+          import os
+          import io
+          import json
+          import time
+          import base64
+          import requests
+          from pathlib import Path
+          from datetime import datetime, date, timezone, timedelta
+          from PIL import Image, ImageOps
+
+          BASE = "https://smart-day-images.pages.dev/"
+          MODEL = "@cf/black-forest-labs/flux-1-schnell"
+          SOURCE = "Cloudflare Workers AI / FLUX.1 Schnell"
+
+          account = os.environ["CF_ACCOUNT_ID"]
+          token = os.environ["CF_API_TOKEN"]
+
+          if not account or not token:
+              raise RuntimeError("Cloudflare secrets missing")
+
+          API = (
+              "https://api.cloudflare.com/client/v4/accounts/"
+              + account + "/ai/run/" + MODEL
+          )
+
+          headers = {
+              "Authorization": "Bearer " + token,
+              "Content-Type": "application/json"
+          }
+
+          today = datetime.now(
+              timezone(timedelta(hours=9))
+          ).date()
+
+          target = os.environ.get("TARGET_DAY", "").strip()
+          day = date.fromisoformat(target) if target else today
+
+          PLAN = """
+          스마트폰 꿀팁|갤럭시 배터리 빨리 닳을 때 해결 방법|배터리 소모 확인|절전 모드 활용|배터리 상태 점검|modern smartphone charging on a tidy desk; person examining a smartphone battery; smartphone resting beside an unplugged charger; technician inspecting a smartphone battery safely
+          생활비 절약|겨울철 난방비 절약 방법|실내 온도 관리|창문 단열|난방비 기록|cozy Korean apartment in winter; hand adjusting a wall thermostat; hands applying insulation strip to window frame; household utility bills and calculator on wooden desk
+          보이스피싱|저금리 대환대출 보이스피싱 구별법|의심스러운 대출 권유|공식 금융회사 확인|피해 발생 시 신고|smartphone with financial documents and red warning symbol; concerned person receiving suspicious phone call; customer verifying information with bank employee; person making emergency phone call beside financial documents
+          스마트폰 꿀팁|갤럭시 데이터 사용량 줄이는 방법|데이터 사용량 확인|데이터 절약|중요한 알림 관리|modern smartphone with abstract data network; person examining smartphone usage; phone beside a wireless router; smartphone notification concept with soft blue light
+          무료 앱 추천|구글 킵 메모 활용법|메모 작성|메모 정리|동기화 확인|smartphone beside colorful sticky notes; hand typing a short note on phone; organized colorful paper notes on desk; laptop and smartphone side by side
+          보이스피싱|자녀 가족 사칭 문자 구별법|갑작스러운 금전 요구|가족에게 직접 확인|피해 발생 시 신고|worried parent receiving suspicious mobile message; smartphone beside a wallet with warning symbol; parent calling adult child; concerned person contacting emergency support
+          AI 활용법|챗GPT로 여행 계획 만드는 방법|여행 조건 입력|일정과 예산 정리|공식 정보 확인|travel planning desk with map passport and laptop; traveler planning route on a map; calendar notebook and travel budget; traveler checking official travel information
+          생활비 절약|전기요금 사용량 확인하는 방법|전력 사용량 확인|사용 습관 비교|요금과 사용량 구분|household electricity meter and light bulb; digital electric meter on house wall; energy efficient household appliances; electricity bills and calculator
+          보이스피싱|택배 스미싱 문자 대처 방법|의심 링크 주의|공식 배송 조회|감염 의심 시 신고|parcel box with smartphone and warning symbol; suspicious message concept on phone; person checking parcel delivery; person calling security support from another phone
+          스마트폰 꿀팁|갤럭시 사진 자동 백업 방법|백업 계정 확인|사진 동기화|삭제 전 백업 확인|smartphone and floating photo prints; person organizing family photos; laptop and phone with cloud concept; external drive beside photo albums
+          AI 활용법|챗GPT로 이메일 작성하는 방법|메일 목적 정리|상황별 문장 작성|개인정보 확인|professional laptop and envelope concept; person drafting an email; organized office writing desk; laptop with abstract privacy shield
+          보이스피싱|카드 발급 사칭 전화 구별법|신청하지 않은 카드 안내|카드사 대표번호 확인|금융정보 보호|bank cards beside smartphone warning symbol; concerned customer receiving a call; customer speaking with bank employee; hand protecting bank card information
+          무료 앱 추천|구글 캘린더 일정 관리 방법|일정 등록|반복 일정|공유 권한 확인|desk calendar beside smartphone; person scheduling appointment; repeating dates concept on paper calendar; coworkers discussing shared calendar
+          생활비 절약|통신비 줄이는 방법|통신비 확인|요금제 비교|약정 조건 확인|smartphone beside telecom bill and calculator; reviewing mobile phone bills; person comparing mobile service plans; customer reading contract documents
+          보이스피싱|부고장 청첩장 스미싱 예방법|문자 링크 주의|발신자 직접 확인|악성 앱 예방|invitation envelopes beside smartphone warning; suspicious notification concept; person calling a friend to verify message; smartphone with cybersecurity shield
+          스마트폰 꿀팁|갤럭시 앱 권한 관리 방법|앱 권한 확인|불필요한 접근 제한|필수 기능 확인|smartphone with abstract privacy lock; person reviewing app permissions; camera microphone and location privacy concept; smartphone security inspection
+          AI 활용법|챗GPT로 영어 공부하는 방법|수준별 학습|회화 연습|답변 검토|English study desk with laptop and books; student studying vocabulary; student practicing conversation with headphones; person reviewing language notes
+          보이스피싱|악성 앱 설치 유도 사기 대처법|출처 불명 앱 주의|인터넷 연결 차단|안전한 기기로 신고|smartphone with malware warning concept; suspicious app download illustration; person disconnecting phone from network; person using a second phone for support
+          스마트폰 꿀팁|갤럭시 보안 업데이트 확인 방법|현재 버전 확인|공식 업데이트|업데이트 전 백업|smartphone with abstract software update symbol; person checking phone software; smartphone charging during update; laptop and backup drive beside phone
+          생활비 절약|자동차 주유비 절약 방법|주유소 가격 비교|연비 관리|공회전 줄이기|car at modern fuel station; driver comparing fuel prices; efficient driving on a quiet road; parked car with engine off
+          보이스피싱|AI 음성 가족 사칭 사기 예방법|목소리만 믿지 않기|가족에게 직접 연락|긴급 송금 요구 주의|phone with abstract audio waveform and warning shield; concerned person listening to a call; family members communicating by phone; wallet and phone with warning symbol
+          무료 앱 추천|구글 드라이브 파일 정리 방법|폴더 정리|공유 링크 관리|중요 자료 백업|laptop with abstract cloud storage folders; organized documents on desk; coworkers sharing files; external backup drive beside laptop
+          AI 활용법|챗GPT로 냉장고 식재료 요리 찾기|보유 재료 확인|식단 구성|식품 안전 확인|fresh vegetables beside open refrigerator; person checking refrigerator ingredients; ingredients prepared for home cooking; hands washing fresh vegetables
+          보이스피싱|고수익 투자 리딩방 사기 예방법|수익 보장 광고 주의|금융회사 확인|추가 입금 요구 주의|smartphone and financial chart with warning shield; worried person viewing investment advertisement; customer researching financial company; person refusing suspicious payment request
+          스마트폰 꿀팁|갤럭시 긴급 연락처 설정 방법|긴급 연락처 등록|안전 설정 확인|개인정보 보호|smartphone with emergency assistance concept; person preparing emergency contact information; phone beside first aid kit; smartphone privacy lock
+          생활비 절약|외식비 줄이는 식비 관리 방법|식비 기록|장보기 예산|절약 목표|home cooked meal and grocery basket; person recording food expenses; shopping list and fresh groceries; family enjoying affordable home cooked dinner
+          보이스피싱|보이스피싱 송금 피해 즉시 대처법|추가 송금 중단|지급정지 요청|경찰 신고와 피해구제|smartphone wallet and urgent financial warning; person stopping a suspicious transfer; customer calling bank support; person organizing documents for police report
+          """
+
+          rows = [
+              line.strip().split("|")
+              for line in PLAN.strip().splitlines()
+              if line.strip()
+          ]
+
+          assert len(rows) == 27
+          assert all(len(row) == 6 for row in rows)
+
+          start = date(2026, 12, 3)
+          index = (day - start).days
+
+          if index < 0 or index >= 9:
+              print("No topic plan for", day)
+              raise SystemExit(0)
+
+          folder = Path("daily") / day.isoformat()
+          folder.mkdir(parents=True, exist_ok=True)
+
+          manifest_path = folder / "plan.json"
+
+          def valid_image(path):
+              try:
+                  with Image.open(path) as im:
+                      im.verify()
+                  return True
+              except Exception:
+                  return False
+
+          def generate(prompt, output):
+              if valid_image(output):
+                  print("Already exists:", output)
+                  return
+
+              prompt += (
+                  ", photorealistic editorial stock photography,"
+                  " professional composition, natural lighting,"
+                  " main subject centered, landscape composition,"
+                  " clean realistic details, no readable text,"
+                  " no logos, no watermark, no fake app interface"
+              )
+
+              response = requests.post(
+                  API,
+                  headers=headers,
+                  json={
+                      "prompt": prompt,
+                      "steps": 8
+                  },
+                  timeout=180
+              )
+
+              if not response.ok:
+                  raise RuntimeError(
+                      "Cloudflare HTTP " +
+                      str(response.status_code)
+                  )
+
+              ctype = response.headers.get(
+                  "Content-Type", ""
+              )
+
+              if ctype.startswith("image/"):
+                  data = response.content
+              else:
+                  result = response.json()
+                  if not result.get("success", False):
+                      raise RuntimeError("AI request failed")
+
+                  encoded = result["result"]["image"]
+                  data = base64.b64decode(encoded)
+
+              with Image.open(io.BytesIO(data)) as im:
+                  im = ImageOps.fit(
+                      im.convert("RGB"),
+                      (1200, 675),
+                      method=Image.Resampling.LANCZOS
+                  )
+
+                  temp = output.with_suffix(".tmp")
+                  im.save(
+                      temp,
+                      format="JPEG",
+                      quality=88,
+                      optimize=True
+                  )
+                  temp.replace(output)
+
+              print("Generated:", output)
+              time.sleep(1)
+
+          posts = {}
+
+          for j, slot in enumerate(["a","b","voice"]):
+              category, title, p1, p2, p3, scenes = (
+                  rows[index*3+j]
+              )
+
+              prompts = [
+                  p.strip()
+                  for p in scenes.split(";")
+              ]
+
+              assert len(prompts) == 4
+
+              images = {}
+
+              for k, key in enumerate(
+                  ["cover","body1","body2","body3"]
+              ):
+                  output = folder / f"{slot}-{key}-ai.jpg"
+
+                  generate(prompts[k], output)
+
+                  images[key] = BASE + output.as_posix()
+
+              posts[slot] = {
+                  "title": title,
+                  "category": category,
+                  "points": [p1,p2,p3],
+                  "images": images
+              }
+
+          manifest = {
+              "date": day.isoformat(),
+              "image_source": SOURCE,
+              "posts": posts
+          }
+
+          manifest_path.write_text(
+              json.dumps(
+                  manifest,
+                  ensure_ascii=False,
+                  indent=2
+              ),
+              encoding="utf-8"
+          )
+
+          with open(
+              os.environ["GITHUB_STEP_SUMMARY"],
+              "a",
+              encoding="utf-8"
+          ) as summary:
+              summary.write("# AI 사진 생성 결과\n\n")
+
+              for post in posts.values():
+                  summary.write(
+                      "## " + post["title"] + "\n"
+                  )
+
+                  for key, url in post["images"].items():
+                      summary.write(
+                          "- " + key + ": " + url + "\n"
+                      )
+
+              summary.write(
+                  "\n주제 목록: " +
+                  BASE + manifest_path.as_posix()
+              )
+
+          print("All images generated")
+          PY
+
+      - name: Save generated photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ -d daily ]; then
+            git add daily/
+
+            if ! git diff --cached --quiet; then
+              git commit -m "Generate daily AI blog photos"
+              git push origin main
+            fi
+          fi
