@@ -2,12 +2,39 @@ name: Smart Day Image Generator
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/main.yml'
+    inputs:
+      title:
+        description: '게시글 제목'
+        required: true
+        default: '저금리 대환대출 보이스피싱 예방법'
+      category:
+        description: '카테고리'
+        required: true
+        type: choice
+        options:
+          - 보이스피싱
+          - AI 활용법
+          - 스마트폰 꿀팁
+          - 무료 앱 추천
+          - 무자본 부업
+          - 생활비 절약
+          - AI 실전 프로젝트
+      point1:
+        description: '본문 이미지 1 문구'
+        default: '주요 특징 알아보기'
+      point2:
+        description: '본문 이미지 2 문구'
+        default: '단계별 확인 방법'
+      point3:
+        description: '본문 이미지 3 문구'
+        default: '꼭 알아야 할 주의사항'
 
 permissions:
   contents: write
+
+concurrency:
+  group: smart-day-images
+  cancel-in-progress: false
 
 jobs:
   generate:
@@ -17,36 +44,172 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Generate test image
+      - name: Install image tools
         run: |
-          mkdir -p images
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-nanum
+          python -m pip install Pillow
 
-          cat > images/test.svg <<'EOF'
-          <svg xmlns="http://www.w3.org/2000/svg"
-               width="1200" height="675"
-               viewBox="0 0 1200 675">
-            <rect width="1200" height="675"
-                  fill="#2459a6"/>
-            <circle cx="600" cy="200" r="65"
-                    fill="#ffffff"/>
-            <path d="M565 200 L590 225 L635 175"
-                  fill="none" stroke="#16a34a"
-                  stroke-width="12"
-                  stroke-linecap="round"/>
-            <text x="600" y="350"
-                  text-anchor="middle"
-                  font-family="sans-serif"
-                  font-size="60" fill="white">
-              스마트한 하루
-            </text>
-            <text x="600" y="440"
-                  text-anchor="middle"
-                  font-family="sans-serif"
-                  font-size="35" fill="white">
-              이미지 자동 생성 테스트
-            </text>
-          </svg>
-          EOF
+      - name: Generate blog images
+        env:
+          TITLE: ${{ inputs.title }}
+          CATEGORY: ${{ inputs.category }}
+          POINT1: ${{ inputs.point1 }}
+          POINT2: ${{ inputs.point2 }}
+          POINT3: ${{ inputs.point3 }}
+        run: |
+          python <<'PY'
+          import os
+          from pathlib import Path
+          from datetime import datetime, timezone, timedelta
+          from PIL import Image, ImageDraw, ImageFont
+
+          title = os.environ["TITLE"]
+          category = os.environ["CATEGORY"]
+
+          colors = {
+              "보이스피싱": "#B91C1C",
+              "AI 활용법": "#4338CA",
+              "스마트폰 꿀팁": "#2459A6",
+              "무료 앱 추천": "#047857",
+              "무자본 부업": "#B45309",
+              "생활비 절약": "#0F766E",
+              "AI 실전 프로젝트": "#6D28D9"
+          }
+
+          color = colors.get(category, "#2459A6")
+
+          now = datetime.now(timezone(timedelta(hours=9)))
+          folder = now.strftime("%Y%m%d-%H%M%S")
+          folder += "-" + os.environ["GITHUB_RUN_ID"]
+          folder += "-" + os.environ["GITHUB_RUN_ATTEMPT"]
+
+          path = Path("images") / folder
+          path.mkdir(parents=True, exist_ok=True)
+
+          fontpath = "/usr/share/fonts/truetype/nanum/NanumGothicBold.ttf"
+
+          def font(size):
+              return ImageFont.truetype(fontpath, size)
+
+          def wrap(draw, text, f, width):
+              lines = []
+              line = ""
+              for ch in text:
+                  if draw.textlength(line + ch, font=f) > width:
+                      lines.append(line)
+                      line = ch
+                  else:
+                      line += ch
+              if line:
+                  lines.append(line)
+              return "\n".join(lines)
+
+          def create(filename, heading, number):
+              im = Image.new("RGB", (1200, 675), color)
+              d = ImageDraw.Draw(im)
+
+              d.rounded_rectangle(
+                  (45, 45, 1155, 630),
+                  radius=35,
+                  fill="#FFFFFF"
+              )
+
+              d.rounded_rectangle(
+                  (85, 80, 1115, 155),
+                  radius=20,
+                  fill=color
+              )
+
+              d.text(
+                  (600, 117), category,
+                  font=font(32),
+                  fill="white", anchor="mm"
+              )
+
+              d.ellipse(
+                  (535, 185, 665, 315),
+                  fill=color
+              )
+
+              d.text(
+                  (600, 250), number,
+                  font=font(55),
+                  fill="white", anchor="mm"
+              )
+
+              size = 52
+              while True:
+                  f = font(size)
+                  text = wrap(d, heading, f, 950)
+                  bounds = d.multiline_textbbox(
+                      (0, 0), text, font=f, spacing=14
+                  )
+                  if bounds[3] - bounds[1] <= 210 or size <= 12:
+                      break
+                  size -= 2
+
+              d.multiline_text(
+                  (600, 435), text,
+                  font=f, fill="#172033",
+                  anchor="mm", align="center",
+                  spacing=14
+              )
+
+              d.text(
+                  (600, 585), "스마트한 하루",
+                  font=font(28),
+                  fill=color, anchor="mm"
+              )
+
+              im.save(path / filename, quality=92)
+
+          create("cover.jpg", title, "TIP")
+          create("body1.jpg", os.environ["POINT1"], "01")
+          create("body2.jpg", os.environ["POINT2"], "02")
+          create("body3.jpg", os.environ["POINT3"], "03")
+
+          base = "https://smart-day-images.pages.dev/"
+          tags = []
+
+          for name in ["cover.jpg", "body1.jpg",
+                       "body2.jpg", "body3.jpg"]:
+              url = base + str(path / name)
+              alt = {
+                  "cover.jpg": title,
+                  "body1.jpg": os.environ["POINT1"],
+                  "body2.jpg": os.environ["POINT2"],
+                  "body3.jpg": os.environ["POINT3"]
+              }[name]
+
+              import html
+              tag = (
+                  f'<p style="text-align:center;">'
+                  f'<img src="{url}" '
+                  f'alt="{html.escape(alt, quote=True)}" '
+                  f'style="width:100%;max-width:1200px;'
+                  f'height:auto;border-radius:12px;">'
+                  f'</p>'
+              )
+              tags.append(tag)
+              print(url)
+
+          (path / "html.txt").write_text(
+              "\n\n".join(tags), encoding="utf-8"
+          )
+
+          with open(os.environ["GITHUB_STEP_SUMMARY"],
+                    "a", encoding="utf-8") as summary:
+              summary.write("## 생성된 이미지 주소\n")
+              for name in ["cover.jpg", "body1.jpg",
+                           "body2.jpg", "body3.jpg"]:
+                  summary.write(
+                      "- " + base + str(path / name) + "\n"
+                  )
+              summary.write("\n## HTML 코드\n```html\n")
+              summary.write("\n\n".join(tags))
+              summary.write("\n```\n")
+          PY
 
       - name: Save images
         run: |
@@ -54,6 +217,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add images/
           if ! git diff --cached --quiet; then
-            git commit -m "Generate blog images"
+            git commit -m "Generate Smart Day blog images"
             git push
           fi
