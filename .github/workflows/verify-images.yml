@@ -1,0 +1,166 @@
+name: Verify Smart Day Photos
+
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: 'YYYY-MM-DD (blank = today)'
+        required: false
+        type: string
+  schedule:
+    - cron: '10 0 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: smart-day-images
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install tools
+        run: python -m pip install requests Pillow
+
+      - name: Verify public images
+        env:
+          TARGET_DAY: ${{ inputs.day }}
+        run: |
+          python <<'PY'
+          import os
+          import io
+          import json
+          import time
+          import hashlib
+          import requests
+          from pathlib import Path
+          from datetime import datetime, timezone, timedelta, date
+          from concurrent.futures import ThreadPoolExecutor
+          from PIL import Image
+
+          target = os.environ.get("TARGET_DAY", "").strip()
+          day = date.fromisoformat(target) if target else datetime.now(timezone(timedelta(hours=9))).date()
+
+          folder = Path("daily") / day.isoformat()
+          path = folder / "plan.json"
+
+          if not path.exists():
+              raise RuntimeError("Missing plan.json: " + str(path))
+
+          plan = json.loads(path.read_text(encoding="utf-8"))
+
+          RAW = "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/"
+
+          def check(url, expected):
+              result = {
+                  "url": url,
+                  "ok": False
+              }
+
+              for attempt in range(3):
+                  try:
+                      r = requests.get(url, timeout=20)
+                      result["http_status"] = r.status_code
+                      r.raise_for_status()
+
+                      with Image.open(io.BytesIO(r.content)) as im:
+                          if im.format != "JPEG":
+                              raise ValueError("Not JPEG")
+                          im.verify()
+
+                      actual = hashlib.sha256(r.content).hexdigest()
+
+                      if actual != expected:
+                          raise ValueError("Image mismatch")
+
+                      result["ok"] = True
+                      result.pop("error", None)
+                      return result
+
+                  except Exception as e:
+                      result["error"] = str(e)[:300]
+                      time.sleep(3)
+
+              return result
+
+          def verify(item):
+              slot, key, url = item
+
+              file = folder / f"{slot}-{key}-ai.jpg"
+              expected = hashlib.sha256(file.read_bytes()).hexdigest()
+
+              primary = check(url, expected)
+              fallback = check(RAW + file.as_posix(), expected)
+
+              verified_url = None
+
+              if primary["ok"]:
+                  verified_url = primary["url"]
+              elif fallback["ok"]:
+                  verified_url = fallback["url"]
+
+              result = {
+                  "cloudflare": primary,
+                  "github": fallback,
+                  "verified_url": verified_url
+              }
+
+              print(slot, key, bool(verified_url))
+
+              return slot, key, result
+
+          items = [
+              (slot, key, plan["posts"][slot]["images"][key])
+              for slot in ("a", "b", "voice")
+              for key in ("cover", "body1", "body2", "body3")
+          ]
+
+          results = {}
+
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              for slot, key, result in pool.map(verify, items):
+                  results.setdefault(slot, {})[key] = result
+
+          count = sum(
+              bool(v["verified_url"])
+              for post in results.values()
+              for v in post.values()
+          )
+
+          plan["verification"] = {
+              "checked_at": datetime.now(timezone.utc).isoformat(),
+              "verified_count": count,
+              "total": 12,
+              "images": results
+          }
+
+          path.write_text(
+              json.dumps(plan, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8"
+          )
+
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(f"# Public JPEG verification: {count}/12\n")
+
+          print(f"Verified: {count}/12")
+          PY
+
+      - name: Save verification
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add daily/
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Verify daily public AI photos"
+            git push origin main
+          fi
