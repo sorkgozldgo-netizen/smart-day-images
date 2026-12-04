@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-13",
+  "image_source": "Cloudflare Workers AI / FLUX.1 Schnell",
+  "posts": {
+    "a": {
+      "title": "구글 포토 사진 검색 활용법",
+      "category": "무료 앱 추천",
+      "points": [
+        "구글 포토 사진을 쉽게 찾는 방법",
+        "사진에 있는 사람 이름과 장소 찾기",
+        "사진의 날짜와 시간을 확인하는 방법"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-13/a-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-13/a-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-13/a-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-13/a-body3-ai.jpg"
+      }
+    },
+    "b": {
+      "title": "챗GPT 면접 준비 활용 방법",
+      "category": "AI 활용법",
+      "points": [
+        "챗GPT를 활용한 자기소개서 작성",
+        "기술 면접에 대한 대비 및 질문 답변",
+        "면접 전략과 질문에 대한 답변 예시"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-13/b-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-13/b-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-13/b-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-13/b-body3-ai.jpg"
+      }
+    },
+    "voice": {
+      "title": "해외 결제 승인 사칭 문자 대처법",
+      "category": "보이스피싱",
+      "points": [
+        "의심스러운 연락의 특징 확인",
+        "공식 기관이나 업체를 통해 직접 확인",
+        "추가 피해 방지와 신고 방법"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-13/voice-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-13/voice-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-13/voice-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-13/voice-body3-ai.jpg"
+      }
+    }
+  }
+}
