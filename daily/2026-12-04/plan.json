@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-04",
+  "image_source": "Cloudflare Workers AI / FLUX.1 Schnell",
+  "posts": {
+    "a": {
+      "title": "갤럭시 데이터 사용량 줄이는 방법",
+      "category": "스마트폰 꿀팁",
+      "points": [
+        "데이터 사용량 확인",
+        "데이터 절약",
+        "중요한 알림 관리"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-04/a-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-04/a-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-04/a-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-04/a-body3-ai.jpg"
+      }
+    },
+    "b": {
+      "title": "구글 킵 메모 활용법",
+      "category": "무료 앱 추천",
+      "points": [
+        "메모 작성",
+        "메모 정리",
+        "동기화 확인"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-04/b-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-04/b-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-04/b-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-04/b-body3-ai.jpg"
+      }
+    },
+    "voice": {
+      "title": "자녀 가족 사칭 문자 구별법",
+      "category": "보이스피싱",
+      "points": [
+        "갑작스러운 금전 요구",
+        "가족에게 직접 확인",
+        "피해 발생 시 신고"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-04/voice-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-04/voice-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-04/voice-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-04/voice-body3-ai.jpg"
+      }
+    }
+  }
+}
