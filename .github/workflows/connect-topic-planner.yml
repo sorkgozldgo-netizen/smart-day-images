@@ -1,0 +1,101 @@
+name: Connect AI Topic Planner
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: smart-day-images
+  cancel-in-progress: false
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Connect topic planner
+        run: |
+          python <<'PY'
+          from pathlib import Path
+          import ast
+          import textwrap
+
+          path = Path(".github/workflows/ai-images.yml")
+          planner = Path("scripts/topic_planner.py")
+
+          if not planner.exists():
+              raise RuntimeError("Topic planner not found")
+
+          ast.parse(planner.read_text(encoding="utf-8"))
+
+          code = path.read_text(encoding="utf-8")
+
+          old = textwrap.indent(
+              'if index < 0 or index >= 9:\n'
+              '    print("No topic plan for", day)\n'
+              '    raise SystemExit(0)',
+              " " * 10
+          )
+
+          new = textwrap.indent(
+              'if index < 0:\n'
+              '    raise RuntimeError("Invalid date")\n'
+              '\n'
+              'if index >= 9:\n'
+              '    import sys\n'
+              '    sys.path.insert(0, "scripts")\n'
+              '    from topic_planner import generate_topics\n'
+              '    rows = generate_topics(day)\n'
+              '    index = 0',
+              " " * 10
+          )
+
+          if "from topic_planner import generate_topics" in code:
+              print("Already connected")
+              raise SystemExit(0)
+
+          if code.count(old) != 1:
+              raise RuntimeError(
+                  "Original code differs. No changes made."
+              )
+
+          updated = code.replace(old, new, 1)
+
+          # Disable generation on workflow file edits.
+          trigger = (
+              "  push:\n"
+              "    paths:\n"
+              "      - '.github/workflows/ai-images.yml'\n"
+          )
+
+          updated = updated.replace(trigger, "", 1)
+
+          script = updated.split(
+              "python <<'PY'\n", 1
+          )[1].split("\n          PY", 1)[0]
+
+          ast.parse(textwrap.dedent(script))
+
+          path.write_text(updated, encoding="utf-8")
+
+          print("AI TOPIC PLANNER CONNECTED")
+          PY
+
+      - name: Save connection
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add .github/workflows/ai-images.yml
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Connect automatic AI topic planner"
+            git push origin main
+          fi
