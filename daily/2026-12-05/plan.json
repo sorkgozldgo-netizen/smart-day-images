@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-05",
+  "image_source": "Cloudflare Workers AI / FLUX.1 Schnell",
+  "posts": {
+    "a": {
+      "title": "챗GPT로 여행 계획 만드는 방법",
+      "category": "AI 활용법",
+      "points": [
+        "여행 조건 입력",
+        "일정과 예산 정리",
+        "공식 정보 확인"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-05/a-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-05/a-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-05/a-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-05/a-body3-ai.jpg"
+      }
+    },
+    "b": {
+      "title": "전기요금 사용량 확인하는 방법",
+      "category": "생활비 절약",
+      "points": [
+        "전력 사용량 확인",
+        "사용 습관 비교",
+        "요금과 사용량 구분"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-05/b-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-05/b-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-05/b-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-05/b-body3-ai.jpg"
+      }
+    },
+    "voice": {
+      "title": "택배 스미싱 문자 대처 방법",
+      "category": "보이스피싱",
+      "points": [
+        "의심 링크 주의",
+        "공식 배송 조회",
+        "감염 의심 시 신고"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-05/voice-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-05/voice-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-05/voice-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-05/voice-body3-ai.jpg"
+      }
+    }
+  }
+}
