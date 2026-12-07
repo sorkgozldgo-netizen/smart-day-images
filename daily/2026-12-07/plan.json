@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-07",
+  "image_source": "Cloudflare Workers AI / FLUX.1 Schnell",
+  "posts": {
+    "a": {
+      "title": "구글 캘린더 일정 관리 방법",
+      "category": "무료 앱 추천",
+      "points": [
+        "일정 등록",
+        "반복 일정",
+        "공유 권한 확인"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-07/a-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-07/a-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-07/a-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-07/a-body3-ai.jpg"
+      }
+    },
+    "b": {
+      "title": "통신비 줄이는 방법",
+      "category": "생활비 절약",
+      "points": [
+        "통신비 확인",
+        "요금제 비교",
+        "약정 조건 확인"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-07/b-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-07/b-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-07/b-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-07/b-body3-ai.jpg"
+      }
+    },
+    "voice": {
+      "title": "부고장 청첩장 스미싱 예방법",
+      "category": "보이스피싱",
+      "points": [
+        "문자 링크 주의",
+        "발신자 직접 확인",
+        "악성 앱 예방"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-07/voice-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-07/voice-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-07/voice-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-07/voice-body3-ai.jpg"
+      }
+    }
+  }
+}
