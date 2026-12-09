@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-09",
+  "image_source": "Cloudflare Workers AI / FLUX.1 Schnell",
+  "posts": {
+    "a": {
+      "title": "갤럭시 보안 업데이트 확인 방법",
+      "category": "스마트폰 꿀팁",
+      "points": [
+        "현재 버전 확인",
+        "공식 업데이트",
+        "업데이트 전 백업"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-09/a-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-09/a-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-09/a-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-09/a-body3-ai.jpg"
+      }
+    },
+    "b": {
+      "title": "자동차 주유비 절약 방법",
+      "category": "생활비 절약",
+      "points": [
+        "주유소 가격 비교",
+        "연비 관리",
+        "공회전 줄이기"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-09/b-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-09/b-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-09/b-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-09/b-body3-ai.jpg"
+      }
+    },
+    "voice": {
+      "title": "AI 음성 가족 사칭 사기 예방법",
+      "category": "보이스피싱",
+      "points": [
+        "목소리만 믿지 않기",
+        "가족에게 직접 연락",
+        "긴급 송금 요구 주의"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-09/voice-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-09/voice-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-09/voice-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-09/voice-body3-ai.jpg"
+      }
+    }
+  }
+}
