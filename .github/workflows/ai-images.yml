@@ -7,8 +7,16 @@ on:
         description: '생성 날짜 (YYYY-MM-DD, 비우면 오늘)'
         required: false
         type: string
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ai-images.yml'
   schedule:
-    - cron: '17 22 * * *'
+    # KST 10:17 and 17:17: prepare tomorrow.
+    - cron: '17 1 * * *'
+    - cron: '17 8 * * *'
+    # KST 00:17: recover today's missing images.
+    - cron: '17 15 * * *'
 
 permissions:
   contents: write
@@ -20,7 +28,7 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 55
 
     steps:
       - name: Checkout
@@ -32,11 +40,35 @@ jobs:
         run: |
           python -m pip install requests Pillow
 
+      - name: Resolve target day
+        id: target
+        env:
+          INPUT_DAY: ${{ inputs.day }}
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          python <<'PY'
+          import os
+          from datetime import datetime, date, timezone, timedelta
+          now = datetime.now(timezone(timedelta(hours=9)))
+          explicit = os.environ.get("INPUT_DAY", "").strip()
+          if explicit:
+              day = date.fromisoformat(explicit)
+          elif os.environ.get("EVENT_NAME") == "schedule" and os.environ.get("SCHEDULE") in ("17 1 * * *", "17 8 * * *"):
+              day = now.date() + timedelta(days=1 if now.hour >= 10 else 0)
+          else:
+              day = now.date()
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"day={day.isoformat()}\n")
+          print("Target day:", day)
+          PY
+
       - name: Generate AI photos
+        id: generate
         env:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          TARGET_DAY: ${{ inputs.day }}
+          TARGET_DAY: ${{ steps.target.outputs.day }}
         run: |
           python <<'PY'
           import os
@@ -320,16 +352,180 @@ jobs:
           print("All images generated")
           PY
 
-      - name: Save generated photos
+      - name: Save generated photos (including partial progress)
+        if: ${{ !cancelled() && steps.generate.outcome != 'skipped' && steps.target.outputs.day != '' }}
+        env:
+          TARGET_DAY: ${{ steps.target.outputs.day }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          if [ -d daily ]; then
-            git add daily/
+          folder="daily/$TARGET_DAY"
+          if [ -d "$folder" ]; then
+            find "$folder" -maxdepth 1 -type f -name "*.tmp" -delete
+            git add -- "$folder"
 
             if ! git diff --cached --quiet; then
               git commit -m "Generate daily AI blog photos"
+              git pull --rebase origin main
               git push origin main
             fi
           fi
+
+      - name: Verify public images
+        env:
+          TARGET_DAY: ${{ steps.target.outputs.day }}
+        run: |
+          python <<'PY'
+          import os
+          import io
+          import json
+          import time
+          import hashlib
+          import requests
+          from pathlib import Path
+          from datetime import datetime, timezone, timedelta, date
+          from concurrent.futures import ThreadPoolExecutor
+          from PIL import Image
+
+          target = os.environ.get("TARGET_DAY", "").strip()
+          day = date.fromisoformat(target) if target else datetime.now(timezone(timedelta(hours=9))).date()
+
+          folder = Path("daily") / day.isoformat()
+          path = folder / "plan.json"
+
+          if not path.exists():
+              raise RuntimeError("Missing plan.json: " + str(path))
+
+          plan = json.loads(path.read_text(encoding="utf-8"))
+          if plan.get("date") != day.isoformat():
+              raise RuntimeError("Manifest date mismatch")
+          if plan.get("image_source") != "Cloudflare Workers AI / FLUX.1 Schnell":
+              raise RuntimeError("Unexpected image source")
+
+          RAW = "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/"
+
+          def check(url, expected):
+              result = {
+                  "url": url,
+                  "ok": False
+              }
+
+              for attempt in range(3):
+                  try:
+                      r = requests.get(url, timeout=20)
+                      result["http_status"] = r.status_code
+                      r.raise_for_status()
+                      if r.status_code != 200:
+                          raise ValueError("Expected HTTP 200")
+
+                      with Image.open(io.BytesIO(r.content)) as im:
+                          if im.format != "JPEG":
+                              raise ValueError("Not JPEG")
+                          im.verify()
+
+                      actual = hashlib.sha256(r.content).hexdigest()
+
+                      if actual != expected:
+                          raise ValueError("Image mismatch")
+
+                      result["ok"] = True
+                      result.pop("error", None)
+                      return result
+
+                  except Exception as e:
+                      result["error"] = str(e)[:300]
+                      time.sleep(3)
+
+              return result
+
+          def verify(item):
+              slot, key, url = item
+
+              file = folder / f"{slot}-{key}-ai.jpg"
+              expected = hashlib.sha256(file.read_bytes()).hexdigest()
+
+              primary = check(url, expected)
+              fallback = check(RAW + file.as_posix(), expected)
+
+              verified_url = None
+
+              if primary["ok"]:
+                  verified_url = primary["url"]
+              elif fallback["ok"]:
+                  verified_url = fallback["url"]
+
+              result = {
+                  "cloudflare": primary,
+                  "github": fallback,
+                  "verified_url": verified_url
+              }
+
+              print(slot, key, bool(verified_url))
+
+              return slot, key, result
+
+          items = [
+              (slot, key, plan["posts"][slot]["images"][key])
+              for slot in ("a", "b", "voice")
+              for key in ("cover", "body1", "body2", "body3")
+          ]
+
+          results = {}
+
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              for slot, key, result in pool.map(verify, items):
+                  results.setdefault(slot, {})[key] = result
+
+          count = sum(
+              bool(v["verified_url"])
+              for post in results.values()
+              for v in post.values()
+          )
+
+          plan["verification"] = {
+              "checked_at": datetime.now(timezone.utc).isoformat(),
+              "verified_count": count,
+              "total": 12,
+              "images": results
+          }
+
+          path.write_text(
+              json.dumps(plan, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8"
+          )
+
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(f"# Public JPEG verification: {count}/12\n")
+
+          print(f"Verified: {count}/12")
+          PY
+
+      - name: Save verification
+        env:
+          TARGET_DAY: ${{ steps.target.outputs.day }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -- "daily/$TARGET_DAY/plan.json"
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Verify daily public AI photos"
+            git pull --rebase origin main
+            git push origin main
+          fi
+
+      - name: Require all twelve images verified
+        env:
+          TARGET_DAY: ${{ steps.target.outputs.day }}
+        run: |
+          python <<'PY'
+          import json, os
+          from pathlib import Path
+          plan = json.loads((Path("daily") / os.environ["TARGET_DAY"] / "plan.json").read_text())
+          count = plan.get("verification", {}).get("verified_count", 0)
+          if count != 12:
+              raise SystemExit(f"Only {count}/12 images verified; recovery needed")
+          print("All 12 images verified")
+          PY
