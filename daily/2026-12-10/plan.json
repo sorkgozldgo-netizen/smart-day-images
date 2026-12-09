@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-10",
+  "image_source": "Cloudflare Workers AI / FLUX.1 Schnell",
+  "posts": {
+    "a": {
+      "title": "구글 드라이브 파일 정리 방법",
+      "category": "무료 앱 추천",
+      "points": [
+        "폴더 정리",
+        "공유 링크 관리",
+        "중요 자료 백업"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-10/a-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-10/a-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-10/a-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-10/a-body3-ai.jpg"
+      }
+    },
+    "b": {
+      "title": "챗GPT로 냉장고 식재료 요리 찾기",
+      "category": "AI 활용법",
+      "points": [
+        "보유 재료 확인",
+        "식단 구성",
+        "식품 안전 확인"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-10/b-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-10/b-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-10/b-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-10/b-body3-ai.jpg"
+      }
+    },
+    "voice": {
+      "title": "고수익 투자 리딩방 사기 예방법",
+      "category": "보이스피싱",
+      "points": [
+        "수익 보장 광고 주의",
+        "금융회사 확인",
+        "추가 입금 요구 주의"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-10/voice-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-10/voice-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-10/voice-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-10/voice-body3-ai.jpg"
+      }
+    }
+  }
+}
