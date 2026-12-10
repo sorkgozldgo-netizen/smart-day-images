@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-11",
+  "image_source": "Cloudflare Workers AI / FLUX.1 Schnell",
+  "posts": {
+    "a": {
+      "title": "갤럭시 긴급 연락처 설정 방법",
+      "category": "스마트폰 꿀팁",
+      "points": [
+        "긴급 연락처 등록",
+        "안전 설정 확인",
+        "개인정보 보호"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-11/a-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-11/a-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-11/a-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-11/a-body3-ai.jpg"
+      }
+    },
+    "b": {
+      "title": "외식비 줄이는 식비 관리 방법",
+      "category": "생활비 절약",
+      "points": [
+        "식비 기록",
+        "장보기 예산",
+        "절약 목표"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-11/b-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-11/b-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-11/b-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-11/b-body3-ai.jpg"
+      }
+    },
+    "voice": {
+      "title": "보이스피싱 송금 피해 즉시 대처법",
+      "category": "보이스피싱",
+      "points": [
+        "추가 송금 중단",
+        "지급정지 요청",
+        "경찰 신고와 피해구제"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-11/voice-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-11/voice-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-11/voice-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-11/voice-body3-ai.jpg"
+      }
+    }
+  }
+}
