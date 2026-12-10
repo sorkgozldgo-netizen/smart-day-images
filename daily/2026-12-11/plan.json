@@ -47,5 +47,182 @@
         "body3": "https://smart-day-images.pages.dev/daily/2026-12-11/voice-body3-ai.jpg"
       }
     }
+  },
+  "verification": {
+    "checked_at": "2026-12-10T15:24:00.149493+00:00",
+    "verified_count": 12,
+    "total": 12,
+    "images": {
+      "a": {
+        "cover": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-11/a-cover-ai.jpg",
+            "ok": false,
+            "http_status": 404,
+            "error": "404 Client Error: Not Found for url: https://smart-day-images.pages.dev/daily/2026-12-11/a-cover-ai.jpg"
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-11/a-cover-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-11/a-cover-ai.jpg"
+        },
+        "body1": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-11/a-body1-ai.jpg",
+            "ok": false,
+            "http_status": 404,
+            "error": "404 Client Error: Not Found for url: https://smart-day-images.pages.dev/daily/2026-12-11/a-body1-ai.jpg"
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-11/a-body1-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-11/a-body1-ai.jpg"
+        },
+        "body2": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-11/a-body2-ai.jpg",
+            "ok": false,
+            "http_status": 404,
+            "error": "404 Client Error: Not Found for url: https://smart-day-images.pages.dev/daily/2026-12-11/a-body2-ai.jpg"
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-11/a-body2-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-11/a-body2-ai.jpg"
+        },
+        "body3": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-11/a-body3-ai.jpg",
+            "ok": false,
+            "http_status": 404,
+            "error": "404 Client Error: Not Found for url: https://smart-day-images.pages.dev/daily/2026-12-11/a-body3-ai.jpg"
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-11/a-body3-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-11/a-body3-ai.jpg"
+        }
+      },
+      "b": {
+        "cover": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-11/b-cover-ai.jpg",
+            "ok": false,
+            "http_status": 404,
+            "error": "404 Client Error: Not Found for url: https://smart-day-images.pages.dev/daily/2026-12-11/b-cover-ai.jpg"
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-11/b-cover-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-11/b-cover-ai.jpg"
+        },
+        "body1": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-11/b-body1-ai.jpg",
+            "ok": false,
+            "http_status": 404,
+            "error": "404 Client Error: Not Found for url: https://smart-day-images.pages.dev/daily/2026-12-11/b-body1-ai.jpg"
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-11/b-body1-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-11/b-body1-ai.jpg"
+        },
+        "body2": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-11/b-body2-ai.jpg",
+            "ok": false,
+            "http_status": 404,
+            "error": "404 Client Error: Not Found for url: https://smart-day-images.pages.dev/daily/2026-12-11/b-body2-ai.jpg"
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-11/b-body2-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-11/b-body2-ai.jpg"
+        },
+        "body3": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-11/b-body3-ai.jpg",
+            "ok": false,
+            "http_status": 404,
+            "error": "404 Client Error: Not Found for url: https://smart-day-images.pages.dev/daily/2026-12-11/b-body3-ai.jpg"
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-11/b-body3-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-11/b-body3-ai.jpg"
+        }
+      },
+      "voice": {
+        "cover": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-11/voice-cover-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-11/voice-cover-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://smart-day-images.pages.dev/daily/2026-12-11/voice-cover-ai.jpg"
+        },
+        "body1": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-11/voice-body1-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-11/voice-body1-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://smart-day-images.pages.dev/daily/2026-12-11/voice-body1-ai.jpg"
+        },
+        "body2": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-11/voice-body2-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-11/voice-body2-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://smart-day-images.pages.dev/daily/2026-12-11/voice-body2-ai.jpg"
+        },
+        "body3": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-11/voice-body3-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-11/voice-body3-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://smart-day-images.pages.dev/daily/2026-12-11/voice-body3-ai.jpg"
+        }
+      }
+    }
   }
 }
