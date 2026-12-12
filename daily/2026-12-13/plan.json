@@ -47,5 +47,174 @@
         "body3": "https://smart-day-images.pages.dev/daily/2026-12-13/voice-body3-ai.jpg"
       }
     }
+  },
+  "verification": {
+    "checked_at": "2026-12-12T01:31:49.072286+00:00",
+    "verified_count": 12,
+    "total": 12,
+    "images": {
+      "a": {
+        "cover": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-13/a-cover-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-13/a-cover-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://smart-day-images.pages.dev/daily/2026-12-13/a-cover-ai.jpg"
+        },
+        "body1": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-13/a-body1-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-13/a-body1-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://smart-day-images.pages.dev/daily/2026-12-13/a-body1-ai.jpg"
+        },
+        "body2": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-13/a-body2-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-13/a-body2-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://smart-day-images.pages.dev/daily/2026-12-13/a-body2-ai.jpg"
+        },
+        "body3": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-13/a-body3-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-13/a-body3-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://smart-day-images.pages.dev/daily/2026-12-13/a-body3-ai.jpg"
+        }
+      },
+      "b": {
+        "cover": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-13/b-cover-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-13/b-cover-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://smart-day-images.pages.dev/daily/2026-12-13/b-cover-ai.jpg"
+        },
+        "body1": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-13/b-body1-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-13/b-body1-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://smart-day-images.pages.dev/daily/2026-12-13/b-body1-ai.jpg"
+        },
+        "body2": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-13/b-body2-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-13/b-body2-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://smart-day-images.pages.dev/daily/2026-12-13/b-body2-ai.jpg"
+        },
+        "body3": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-13/b-body3-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-13/b-body3-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://smart-day-images.pages.dev/daily/2026-12-13/b-body3-ai.jpg"
+        }
+      },
+      "voice": {
+        "cover": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-13/voice-cover-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-13/voice-cover-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://smart-day-images.pages.dev/daily/2026-12-13/voice-cover-ai.jpg"
+        },
+        "body1": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-13/voice-body1-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-13/voice-body1-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://smart-day-images.pages.dev/daily/2026-12-13/voice-body1-ai.jpg"
+        },
+        "body2": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-13/voice-body2-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-13/voice-body2-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://smart-day-images.pages.dev/daily/2026-12-13/voice-body2-ai.jpg"
+        },
+        "body3": {
+          "cloudflare": {
+            "url": "https://smart-day-images.pages.dev/daily/2026-12-13/voice-body3-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "github": {
+            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-13/voice-body3-ai.jpg",
+            "ok": true,
+            "http_status": 200
+          },
+          "verified_url": "https://smart-day-images.pages.dev/daily/2026-12-13/voice-body3-ai.jpg"
+        }
+      }
+    }
   }
 }
