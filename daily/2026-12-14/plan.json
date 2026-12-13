@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "image_source": "Cloudflare Workers AI / FLUX.1 Schnell",
+  "posts": {
+    "a": {
+      "title": "챗GPT 엑셀 함수 질문하는 방법",
+      "category": "AI 활용법",
+      "points": [
+        "챗GPT를 통해 엑셀 함수에 대한 질문을 할 수 있습니다.",
+        "엑셀 함수에 대한 정확한 답변을 받을 수 있습니다.",
+        "엑셀 함수를 사용하는 방법을 배우고 실습할 수 있습니다."
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-14/a-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-14/a-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-14/a-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-14/a-body3-ai.jpg"
+      }
+    },
+    "b": {
+      "title": "겨울철 수도관 동파 예방 방법",
+      "category": "생활비 절약",
+      "points": [
+        "수도관을 적절히 보온하는 방법을 알아보세요.",
+        "수도관을 겨울철에 보수하는 방법을 파악하세요.",
+        "수도관 동파 예방을 위한 보수 비용을 절약하는 방법을 알려드리겠습니다."
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-14/b-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-14/b-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-14/b-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-14/b-body3-ai.jpg"
+      }
+    },
+    "voice": {
+      "title": "정부 지원금 사칭 문자 구별법",
+      "category": "보이스피싱",
+      "points": [
+        "확인되지 않은 연락처로 문자를 받으면 신뢰하지 말라.",
+        "정부 지원금 사칭 문자에는 정확한 정부 연락처가 없다.",
+        "사칭 문자에는 개인 정보를 요구하지 말라."
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-14/voice-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-14/voice-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-14/voice-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-14/voice-body3-ai.jpg"
+      }
+    }
+  }
+}
