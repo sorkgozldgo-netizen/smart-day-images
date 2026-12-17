@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-18",
+  "image_source": "Cloudflare Workers AI / FLUX.1 Schnell",
+  "posts": {
+    "a": {
+      "title": "갤럭시 모드 및 루틴 설정 방법",
+      "category": "스마트폰 꿀팁",
+      "points": [
+        "갤럭시 모드를 설정하여 배터리 소모를 줄일 수 있습니다.",
+        "루틴을 설정하여 특정 시간대에 특정 앱을 잠금 해제할 수 있습니다.",
+        "루틴을 설정하여 특정 시간대에 특정 알람을 울리도록 설정할 수 있습니다."
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-18/a-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-18/a-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-18/a-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-18/a-body3-ai.jpg"
+      }
+    },
+    "b": {
+      "title": "구글 번역 오프라인 사용 방법",
+      "category": "무료 앱 추천",
+      "points": [
+        "기능과 이용 조건 확인",
+        "기본 사용 방법과 활용 사례",
+        "주의사항 및 공식 도움말 확인"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-18/b-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-18/b-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-18/b-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-18/b-body3-ai.jpg"
+      }
+    },
+    "voice": {
+      "title": "국세청 세금 환급 사칭 문자 예방법",
+      "category": "보이스피싱",
+      "points": [
+        "확인되지 않은 문자는 무조건 무시하라",
+        "국세청 공식 문자는 '010-9588-6850' 번호로 시작한다",
+        "개인 정보와 계좌 정보는 절대 공유하지 마라"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-18/voice-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-18/voice-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-18/voice-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-18/voice-body3-ai.jpg"
+      }
+    }
+  }
+}
