@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-19",
+  "image_source": "Cloudflare Workers AI / FLUX.1 Schnell",
+  "posts": {
+    "a": {
+      "title": "구글 지도 오프라인 지도 저장 방법",
+      "category": "무료 앱 추천",
+      "points": [
+        "구글 지도에서 오프라인 지도 저장하기",
+        "오프라인 지도 사용 시 데이터 소모량 줄이기",
+        "오프라인 지도 저장 시 주의할 점"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-19/a-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-19/a-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-19/a-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-19/a-body3-ai.jpg"
+      }
+    },
+    "b": {
+      "title": "챗GPT 회의록 정리하는 방법",
+      "category": "AI 활용법",
+      "points": [
+        "챗GPT 회의록을 정리하는 데 있어, 회의록의 내용을 적절하게 분류하고 정리하는 것이 중요하다.",
+        "회의록의 주요 내용을 추출하고, 관련된 정보를 연결하는 것이 효율적인 정리 방법이다.",
+        "챗GPT 회의록 정리를 위해, AI가 제공하는 자동 정리 기능을 활용할 수 있다."
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-19/b-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-19/b-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-19/b-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-19/b-body3-ai.jpg"
+      }
+    },
+    "voice": {
+      "title": "모바일 상품권 사칭 문자 대처법",
+      "category": "보이스피싱",
+      "points": [
+        "확인되지 않은 문자는 무조건 삭제하라.",
+        "문자 내용을 다른 사람에게 공유하지 마라.",
+        "신상정보를 신중하게 제공하라."
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-19/voice-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-19/voice-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-19/voice-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-19/voice-body3-ai.jpg"
+      }
+    }
+  }
+}
