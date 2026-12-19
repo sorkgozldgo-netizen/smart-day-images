@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-20",
+  "image_source": "Cloudflare Workers AI / FLUX.1 Schnell",
+  "posts": {
+    "a": {
+      "title": "챗GPT 블로그 제목 만드는 방법",
+      "category": "AI 활용법",
+      "points": [
+        "챗GPT를 활용한 블로그 제목 생성기능을 사용하여 다양한 제목을 생성할 수 있다.",
+        "챗GPT의 언어 모델을 통해 블로그 제목을 자동으로 생성할 수 있다.",
+        "챗GPT를 사용하여 블로그 제목을 생성하는 방법을 학습할 수 있다."
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-20/a-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-20/a-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-20/a-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-20/a-body3-ai.jpg"
+      }
+    },
+    "b": {
+      "title": "겨울철 자동차 배터리 관리 방법",
+      "category": "생활비 절약",
+      "points": [
+        "차량을 오랫동안 비워두지 말고 정기적으로 주유해 배터리 관리",
+        "차량의 전기 장비를 꺼두고 차량을 비워두지 않도록 주의",
+        "차량의 배터리 상태를 정기적으로 확인하고 교체 필요 시 교체"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-20/b-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-20/b-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-20/b-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-20/b-body3-ai.jpg"
+      }
+    },
+    "voice": {
+      "title": "가짜 고객센터 전화번호 구별법",
+      "category": "보이스피싱",
+      "points": [
+        "전화번호가 02-1234-5678 형식으로 끝나지 않는다.",
+        "전화번호가 10자리 이하로 표시된다.",
+        "전화번호가 4자리 번호만 표시된다."
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-20/voice-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-20/voice-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-20/voice-body2-ai.jpg",
+        "body3": "https://smart-day-images.pages.dev/daily/2026-12-20/voice-body3-ai.jpg"
+      }
+    }
+  }
+}
