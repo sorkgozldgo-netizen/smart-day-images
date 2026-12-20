@@ -56,6 +56,10 @@ jobs:
               raise RuntimeError("Missing plan.json: " + str(path))
 
           plan = json.loads(path.read_text(encoding="utf-8"))
+          if plan.get("date") != day.isoformat():
+              raise RuntimeError("Manifest date mismatch")
+          if plan.get("image_source") != "Cloudflare Workers AI / FLUX.1 Schnell":
+              raise RuntimeError("Unexpected image source")
 
           RAW = "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/"
 
@@ -70,6 +74,8 @@ jobs:
                       r = requests.get(url, timeout=20)
                       result["http_status"] = r.status_code
                       r.raise_for_status()
+                      if r.status_code != 200:
+                          raise ValueError("Expected HTTP 200")
 
                       with Image.open(io.BytesIO(r.content)) as im:
                           if im.format != "JPEG":
@@ -117,11 +123,16 @@ jobs:
 
               return slot, key, result
 
+          # Legacy four-photo manifests are preserved.
+          keys = plan.get("image_keys", ["cover", "body1", "body2", "body3"])
+          if keys not in (["cover", "body1", "body2"], ["cover", "body1", "body2", "body3"]):
+              raise RuntimeError("Invalid manifest image keys")
           items = [
               (slot, key, plan["posts"][slot]["images"][key])
               for slot in ("a", "b", "voice")
-              for key in ("cover", "body1", "body2", "body3")
+              for key in keys
           ]
+          total = len(items)
 
           results = {}
 
@@ -138,7 +149,7 @@ jobs:
           plan["verification"] = {
               "checked_at": datetime.now(timezone.utc).isoformat(),
               "verified_count": count,
-              "total": 12,
+              "total": total,
               "images": results
           }
 
@@ -148,9 +159,9 @@ jobs:
           )
 
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
-              f.write(f"# Public JPEG verification: {count}/12\n")
+              f.write(f"# Public JPEG verification: {count}/{total}\n")
 
-          print(f"Verified: {count}/12")
+          print(f"Verified: {count}/{total}")
           PY
 
       - name: Save verification

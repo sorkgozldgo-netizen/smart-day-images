@@ -425,133 +425,84 @@ def select_title(category, history, day):
     )
 
 
+# v2: Concrete photo scenes only; editorial points are research prompts, not facts.
+PHOTO_KEYS = ("cover", "body1", "body2")
+PHOTO_POLICY = "editorial-photo-v2"
+
+# Ordered topic-specific physical contexts. No generated product UI or instructions.
+SCENE_THEMES = [
+    (r"자동차|주유|운전|연비", "a parked car exterior on a quiet residential street and car keys", "a driver standing beside a parked car", "a car owner discussing maintenance at an auto service reception desk"),
+    (r"수도관|보일러|난방|결로|습도|에어컨", "a comfortable Korean apartment interior with a window", "a resident looking around their room in daylight", "a resident discussing home maintenance beside a closed notebook"),
+    (r"냉장고|식재료|장보기|외식|식비|식단|요리", "fresh groceries and kitchen utensils on a home counter", "a shopper arranging groceries at home", "a household member planning meals beside a notebook"),
+    (r"보험|관리비|전기요금|수도요금|통신비|예산|카드 포인트|휴면예금|알뜰폰|약정|생활비|세금|연말정산", "a household finance desk with a calculator, plain envelopes and notebook", "a Korean adult organizing household paperwork", "a person reviewing a budget at a tidy table"),
+    (r"지도|여행", "a traveler with a small backpack and folded map beside a smartphone", "a traveler preparing belongings at home", "a traveler planning a route at a cafe table"),
+    (r"번역|외국어|영어|메뉴", "language study books, headphones and a notebook beside a laptop", "a Korean adult practicing a conversation at a study desk", "a learner reviewing notes beside a closed dictionary"),
+    (r"면접|자기소개서|구직|포트폴리오|재능 판매", "a professional desk with a laptop and plain folders", "a person preparing for an interview or professional meeting", "a person arranging personal work materials"),
+    (r"블로그|전자책|글쓰기|제목|문서 요약|회의록|이메일|응대|체크리스트", "a writer's desk with a laptop, pen and closed notebook", "a writer brainstorming with paper turned away", "a person reviewing and organizing drafts at a quiet desk"),
+    (r"사진|이미지|디자인|영상 편집|배경 지우", "printed photographs, a camera and laptop on a creative workspace", "a person sorting physical photo prints", "a creator reviewing a photo collection at a desk"),
+    (r"문서|PDF|엑셀|스프레드시트|가계부|파일|드라이브|백업", "a laptop, plain document folders and a small external drive", "a person organizing paper folders at a desk", "a person consulting a reference notebook beside a laptop"),
+    (r"캘린더|일정|공부|할 일|태스크|루틴", "a planning desk with a closed planner, pen and smartphone", "a person preparing daily planning or study materials", "a person reviewing their own plans beside a notebook"),
+    (r"중고", "secondhand household items on a clean tabletop", "a person examining an item's exterior", "a person preparing an item for collection"),
+    (r"와이파이|핫스팟|인터넷", "a home wireless router and smartphone on a shelf", "a person standing near a home router without touching cables", "a person consulting a handbook beside their device"),
+    (r"블루투스", "wireless earbuds and a smartphone on a tidy table", "a person preparing earbuds for everyday use", "a person consulting device instructions"),
+    (r"보안 폴더|권한|개인정보|비밀번호|보안 업데이트|잠금|접근성|긴급 연락처", "a smartphone and a closed personal notebook on a private home desk", "a person handling their own phone in a quiet private setting", "a person putting personal belongings away securely"),
+    (r"화면 녹화|통화|방해금지|알림|키보드|화면 자동 회전|글자 크기", "a smartphone and wireless headphones on a quiet desk", "a person using their own phone comfortably in a home setting", "a person setting the smartphone face down beside a notebook"),
+    (r"배터리|충전", "a smartphone beside an unplugged charger on a table", "a person holding a smartphone with its back toward the viewer", "a person setting a device down for everyday care"),
+    (r"웹사이트|깃허브|클라우드플레어|텔레그램|홈페이지|사이트맵|프로젝트|자동 생성", "a developer workspace with laptop and closed notebook", "a person working at a computer from behind", "a person reviewing a project plan at a desk"),
+]
+
+CATEGORY_THEMES = {
+    "스마트폰 꿀팁": ("a smartphone on a Korean home desk", "a person using a smartphone seen from behind the device", "a person consulting a closed device handbook"),
+    "무료 앱 추천": ("a smartphone and laptop in a home workspace", "a person preparing digital work materials", "a person organizing relevant physical notes"),
+    "AI 활용법": ("a laptop and notebook in a Korean home office", "a person working at a laptop seen from the back", "a person reviewing plain notes beside a laptop"),
+    "생활비 절약": ("a household table with calculator and plain envelopes", "a person organizing household items", "a person reviewing a budget beside a notebook"),
+    "무자본 부업": ("a small home workspace with laptop and folders", "a person organizing work materials", "a person preparing a realistic work plan"),
+    "AI 프로젝트": ("a developer desk with a laptop and notebook", "a person planning a small computer project", "a person reviewing project materials"),
+}
+
+VOICE_THEMES = [
+    (r"택배|배송", "an unopened plain parcel on a home table"),
+    (r"건강|검진|병원", "a plain appointment envelope beside a smartphone"),
+    (r"카드|은행|계좌|송금|결제|대출|환급|금융|투자", "a plain wallet, closed document folder and smartphone"),
+    (r"구인|구직", "a closed resume folder and smartphone beside a notebook"),
+    (r"쇼핑|중고|상품권", "an unbranded shopping bag on a table"),
+    (r"가족|메신저|음성", "a family living room with a smartphone on a table"),
+    (r"정부|국세청|공공|과태료|범칙금|지원금", "a plain unopened envelope and smartphone"),
+]
+
 def fallback_content(category, title):
     if category == "보이스피싱":
+        context = next((scene for pattern, scene in VOICE_THEMES if re.search(pattern, title)),
+                       "a smartphone and plain notebook on a Korean home table")
         points = [
-            "의심스러운 연락의 특징 확인",
-            "공식 기관이나 업체를 통해 직접 확인",
-            "추가 피해 방지와 신고 방법"
+            "의심스러운 연락에서 주의할 위험 신호",
+            "독립적으로 찾은 공식 연락처로 사실 확인",
+            "추가 피해 방지와 상황별 신고 방법"
         ]
-
         prompts = [
-            "concerned Korean adult holding a smartphone",
-            "person examining an unexpected phone notification",
-            "person contacting official customer support",
-            "person organizing documents beside a telephone"
+            f"Wide editorial photograph of a concerned Korean adult at home, {context}, holding a phone with its back facing the camera",
+            f"Medium candid photograph of a Korean adult pausing a phone interaction and setting the device face down, {context}",
+            "Side view of a Korean adult calmly contacting legitimate support using a phone held to their ear, closed notebook on the table"
         ]
-
-    elif category == "생활비 절약":
-        points = [
-            "현재 사용 상황과 비용 확인",
-            "실천 가능한 절약 방법",
-            "변경 전후 비용과 주의사항 확인"
-        ]
-
-        prompts = [
-            "Korean household desk with bills and calculator",
-            "person reviewing household expenses",
-            "person managing everyday household resources",
-            "organized expense notebook beside calculator"
-        ]
-
     else:
+        theme = next(((cover, first, second) for pattern, cover, first, second in SCENE_THEMES
+                      if re.search(pattern, title)), CATEGORY_THEMES[category])
         points = [
-            "기능과 이용 조건 확인",
-            "기본 사용 방법과 활용 사례",
-            "주의사항 및 공식 도움말 확인"
+            "주제와 관련된 이용 조건 또는 현재 상황 확인",
+            "공식 안내에 근거한 활용 방법과 사례",
+            "실행 전후 확인 사항과 주의점"
         ]
-
         prompts = [
-            "modern smartphone and laptop on a tidy desk",
-            "person preparing to use a digital device",
-            "person working with a laptop at home",
-            "person reviewing information in a notebook"
+            f"Wide editorial establishing photograph of {theme[0]}",
+            f"Medium candid editorial photograph of {theme[1]}",
+            f"Distinct side-angle editorial photograph of {theme[2]}"
         ]
-
-    return [
-        category,
-        title,
-        *points,
-        ";".join(prompts)
-    ]
+    return [category, title, *points, ";".join(prompts)]
 
 
 def generate_content(category, title):
-    prompt = (
-        f"게시글 제목: {title}\n"
-        f"카테고리: {category}\n"
-        "제목은 변경하지 않는다.\n"
-        "제목에 맞는 구체적인 핵심 내용 3개를 작성한다.\n"
-        "핵심 내용은 각각 8~45자의 자연스러운 한국어.\n"
-        "불필요한 외국어와 장황한 설명은 금지한다.\n"
-        "확인되지 않은 기능이나 수치, 가격은 만들지 않는다.\n"
-        "보이스피싱은 예방과 피해자 보호 중심으로 작성한다.\n"
-        "영어 실사 사진 설명 4개를 작성한다.\n"
-        "각 사진은 서로 다른 구도와 장면이어야 한다.\n"
-        "대표 사진과 핵심 내용별 사진을 구성한다.\n"
-        "가짜 앱 화면, 로고, 글자, 텍스트 카드 금지.\n"
-        "다음 7줄 형식만 출력한다.\n"
-        "P1: 첫 번째 핵심 내용\n"
-        "P2: 두 번째 핵심 내용\n"
-        "P3: 세 번째 핵심 내용\n"
-        "IMG1: English cover photo description\n"
-        "IMG2: English first point photo description\n"
-        "IMG3: English second point photo description\n"
-        "IMG4: English third point photo description"
-    )
-
-    for attempt in range(2):
-        try:
-            fields = parse_fields(call_ai(prompt))
-
-            points = [
-                fields[key]
-                for key in ("P1", "P2", "P3")
-            ]
-
-            prompts = [
-                fields[key].replace(";", ",")
-                for key in (
-                    "IMG1", "IMG2", "IMG3", "IMG4"
-                )
-            ]
-
-            if not all(
-                8 <= len(p) <= 65 and clean_korean(p)
-                for p in points
-            ):
-                raise ValueError("Invalid Korean points")
-
-            if len(set(points)) != 3:
-                raise ValueError("Duplicate points")
-
-            if not all(
-                len(p) >= 15
-                and re.search(r"[a-zA-Z]", p)
-                and not re.search(r"[가-힣]", p)
-                for p in prompts
-            ):
-                raise ValueError("Invalid image prompts")
-
-            if len(set(prompts)) != 4:
-                raise ValueError("Duplicate image prompts")
-
-            return [
-                category,
-                title,
-                *points,
-                ";".join(prompts)
-            ]
-
-        except Exception as error:
-            print(
-                "Content attempt failed:",
-                str(error)[:150]
-            )
-            time.sleep(2)
-
-    print("Using reserve content:", title)
-
+    # Avoid invented app features, fake messages and inaccurate advice.
+    # No extra text-model call is required for image planning.
     return fallback_content(category, title)
 
 
@@ -572,8 +523,16 @@ def generate_topics(day):
         if not all(len(row) == 6 for row in rows):
             raise RuntimeError("Invalid cached structure")
 
-        print("Using saved topic plan")
-        return rows
+        # Retain cached titles, rebuild only the editorial scene plan. Never
+        # delete or regenerate existing JPEGs.
+        updated = [generate_content(row[0], row[1]) for row in rows]
+        if updated != rows:
+            temp = cache.with_suffix(".tmp")
+            temp.write_text(json.dumps(updated, ensure_ascii=False, indent=2) + "\n",
+                            encoding="utf-8")
+            temp.replace(cache)
+        print("Using saved topic titles and v2 scene plan")
+        return updated
 
     history = load_history()
 

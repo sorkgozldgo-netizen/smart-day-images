@@ -7,10 +7,6 @@ on:
         description: '생성 날짜 (YYYY-MM-DD, 비우면 오늘)'
         required: false
         type: string
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/ai-images.yml'
   schedule:
     # KST 10:17 and 17:17: prepare tomorrow.
     - cron: '17 1 * * *'
@@ -39,6 +35,24 @@ jobs:
       - name: Install image tools
         run: |
           python -m pip install requests Pillow
+
+      - name: Validate photo plan without AI calls
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          from topic_planner import TOPICS, SEASONAL, PHOTO_KEYS, generate_content
+          assert PHOTO_KEYS == ("cover", "body1", "body2")
+          for category, titles in TOPICS.items():
+              for title in titles:
+                  row = generate_content(category, title)
+                  assert len(row) == 6 and row[:2] == [category, title]
+                  scenes = row[5].split(";")
+                  assert len(scenes) == len(set(scenes)) == 3
+                  assert all(scene.strip() for scene in scenes)
+          for titles in SEASONAL.values():
+              for title in titles:
+                  assert len(generate_content("생활비 절약", title)[5].split(";")) == 3
+          print("Offline photo-plan checks passed; no AI requests made")
+          PY
 
       - name: Resolve target day
         id: target
@@ -169,7 +183,10 @@ jobs:
               except Exception:
                   return False
 
-          keys = ["cover", "body1", "body2", "body3"]
+          sys.path.insert(0, "scripts")
+          from topic_planner import PHOTO_KEYS, PHOTO_POLICY, generate_content, generate_topics
+          keys = list(PHOTO_KEYS)
+          legacy_keys = ["cover", "body1", "body2", "body3"]
           slots = ["a", "b", "voice"]
 
           if manifest_path.exists():
@@ -177,8 +194,10 @@ jobs:
                   manifest_path.read_text(encoding="utf-8")
               )
 
+              previous_keys = previous.get("image_keys", legacy_keys)
               complete = (
                   previous.get("date") == day.isoformat()
+                  and previous_keys in (keys, legacy_keys)
                   and all(
                       key in previous.get("posts", {}).get(
                           slot, {}
@@ -187,7 +206,7 @@ jobs:
                           folder / f"{slot}-{key}-ai.jpg"
                       )
                       for slot in slots
-                      for key in keys
+                      for key in previous_keys
                   )
               )
 
@@ -198,10 +217,6 @@ jobs:
 
           if index >= 9:
               print("Starting automatic AI topic planning")
-
-              sys.path.insert(0, "scripts")
-
-              from topic_planner import generate_topics
 
               rows = generate_topics(day)
               index = 0
@@ -223,8 +238,13 @@ jobs:
                   ", photorealistic editorial stock photography,"
                   " professional composition, natural lighting,"
                   " main subject centered, landscape composition,"
-                  " clean realistic details, no readable text,"
-                  " no logos, no watermark, no fake app interface"
+                  " authentic everyday Korean setting, realistic anatomy,"
+                  " natural objects and everyday poses, all screens turned"
+                  " away from the camera or switched off, paper facing away"
+                  " or closed, no readable text, no letters, no digits,"
+                  " no logos, no watermark, no icons, no charts,"
+                  " no fake interface, no warning graphics,"
+                  " no detailed machinery or technical repair actions"
               )
 
               response = requests.post(
@@ -286,21 +306,21 @@ jobs:
                   rows[index * 3 + j]
               )
 
-              prompts = [
-                  p.strip()
-                  for p in scenes.split(";")
-              ]
-
-              if len(prompts) != 4:
-                  raise RuntimeError(
-                      "Four image prompts required"
-                  )
+              # Use safe v2 scenes even for legacy fixed titles when generating.
+              if len(scenes.split(";")) != len(keys):
+                  category, title, p1, p2, p3, scenes = generate_content(category, title)
+              prompts = [p.strip() for p in scenes.split(";")]
+              if len(prompts) != len(keys) or len(set(prompts)) != len(keys):
+                  raise RuntimeError("Three distinct photo prompts required")
 
               images = {}
+              reused_files = []
 
               for k, key in enumerate(keys):
                   output = folder / f"{slot}-{key}-ai.jpg"
 
+                  if valid_image(output):
+                      reused_files.append(key)
                   generate(prompts[k], output)
 
                   images[key] = BASE + output.as_posix()
@@ -309,12 +329,17 @@ jobs:
                   "title": title,
                   "category": category,
                   "points": [p1, p2, p3],
-                  "images": images
+                  "images": images,
+                  "planned_scenes": dict(zip(keys, prompts)),
+                  "reused_existing_files": reused_files
               }
 
           manifest = {
               "date": day.isoformat(),
               "image_source": SOURCE,
+              "image_keys": keys,
+              "planned_photo_policy": PHOTO_POLICY,
+              "content_review_required": True,
               "posts": posts
           }
 
@@ -465,11 +490,16 @@ jobs:
 
               return slot, key, result
 
+          # Legacy four-photo manifests are preserved.
+          keys = plan.get("image_keys", ["cover", "body1", "body2", "body3"])
+          if keys not in (["cover", "body1", "body2"], ["cover", "body1", "body2", "body3"]):
+              raise RuntimeError("Invalid manifest image keys")
           items = [
               (slot, key, plan["posts"][slot]["images"][key])
               for slot in ("a", "b", "voice")
-              for key in ("cover", "body1", "body2", "body3")
+              for key in keys
           ]
+          total = len(items)
 
           results = {}
 
@@ -486,7 +516,7 @@ jobs:
           plan["verification"] = {
               "checked_at": datetime.now(timezone.utc).isoformat(),
               "verified_count": count,
-              "total": 12,
+              "total": total,
               "images": results
           }
 
@@ -496,9 +526,9 @@ jobs:
           )
 
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
-              f.write(f"# Public JPEG verification: {count}/12\n")
+              f.write(f"# Public JPEG verification: {count}/{total}\n")
 
-          print(f"Verified: {count}/12")
+          print(f"Verified: {count}/{total}")
           PY
 
       - name: Save verification
@@ -516,7 +546,7 @@ jobs:
             git push origin main
           fi
 
-      - name: Require all twelve images verified
+      - name: Require all planned images verified
         env:
           TARGET_DAY: ${{ steps.target.outputs.day }}
         run: |
@@ -524,8 +554,11 @@ jobs:
           import json, os
           from pathlib import Path
           plan = json.loads((Path("daily") / os.environ["TARGET_DAY"] / "plan.json").read_text())
-          count = plan.get("verification", {}).get("verified_count", 0)
-          if count != 12:
-              raise SystemExit(f"Only {count}/12 images verified; recovery needed")
-          print("All 12 images verified")
+          keys = plan.get("image_keys", ["cover", "body1", "body2", "body3"])
+          expected = 3 * len(keys)
+          verification = plan.get("verification", {})
+          count = verification.get("verified_count", 0)
+          if count != expected or verification.get("total") != expected:
+              raise SystemExit(f"Only {count}/{expected} images verified; recovery needed")
+          print(f"All {expected} planned images technically verified")
           PY
