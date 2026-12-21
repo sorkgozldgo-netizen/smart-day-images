@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-22",
+  "image_source": "Cloudflare Workers AI / FLUX.1 Schnell",
+  "image_keys": [
+    "cover",
+    "body1",
+    "body2"
+  ],
+  "planned_photo_policy": "editorial-photo-v2",
+  "content_review_required": true,
+  "posts": {
+    "a": {
+      "title": "중고 물품 판매 사진 촬영 방법",
+      "category": "무자본 부업",
+      "points": [
+        "주제와 관련된 이용 조건 또는 현재 상황 확인",
+        "공식 안내에 근거한 활용 방법과 사례",
+        "실행 전후 확인 사항과 주의점"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-22/a-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-22/a-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-22/a-body2-ai.jpg"
+      },
+      "planned_scenes": {
+        "cover": "Wide editorial establishing photograph of printed photographs, a camera and laptop on a creative workspace",
+        "body1": "Medium candid editorial photograph of a person sorting physical photo prints",
+        "body2": "Distinct side-angle editorial photograph of a creator reviewing a photo collection at a desk"
+      },
+      "reused_existing_files": []
+    },
+    "b": {
+      "title": "텔레그램 알림 봇 만드는 방법",
+      "category": "AI 프로젝트",
+      "points": [
+        "주제와 관련된 이용 조건 또는 현재 상황 확인",
+        "공식 안내에 근거한 활용 방법과 사례",
+        "실행 전후 확인 사항과 주의점"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-22/b-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-22/b-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-22/b-body2-ai.jpg"
+      },
+      "planned_scenes": {
+        "cover": "Wide editorial establishing photograph of a smartphone and wireless headphones on a quiet desk",
+        "body1": "Medium candid editorial photograph of a person using their own phone comfortably in a home setting",
+        "body2": "Distinct side-angle editorial photograph of a person setting the smartphone face down beside a notebook"
+      },
+      "reused_existing_files": []
+    },
+    "voice": {
+      "title": "원격제어 앱 설치 요구 대처법",
+      "category": "보이스피싱",
+      "points": [
+        "의심스러운 연락에서 주의할 위험 신호",
+        "독립적으로 찾은 공식 연락처로 사실 확인",
+        "추가 피해 방지와 상황별 신고 방법"
+      ],
+      "images": {
+        "cover": "https://smart-day-images.pages.dev/daily/2026-12-22/voice-cover-ai.jpg",
+        "body1": "https://smart-day-images.pages.dev/daily/2026-12-22/voice-body1-ai.jpg",
+        "body2": "https://smart-day-images.pages.dev/daily/2026-12-22/voice-body2-ai.jpg"
+      },
+      "planned_scenes": {
+        "cover": "Wide editorial photograph of a concerned Korean adult at home, a smartphone and plain notebook on a Korean home table, holding a phone with its back facing the camera",
+        "body1": "Medium candid photograph of a Korean adult pausing a phone interaction and setting the device face down, a smartphone and plain notebook on a Korean home table",
+        "body2": "Side view of a Korean adult calmly contacting legitimate support using a phone held to their ear, closed notebook on the table"
+      },
+      "reused_existing_files": []
+    }
+  }
+}
