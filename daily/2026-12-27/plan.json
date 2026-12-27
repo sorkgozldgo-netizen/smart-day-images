@@ -71,7 +71,7 @@
     }
   },
   "verification": {
-    "checked_at": "2026-12-26T19:24:40.731424+00:00",
+    "checked_at": "2026-12-27T05:33:27.910016+00:00",
     "verified_count": 9,
     "total": 9,
     "images": {
@@ -125,9 +125,8 @@
           },
           "github": {
             "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-27/b-cover-ai.jpg",
-            "ok": false,
-            "http_status": 503,
-            "error": "503 Server Error: Backend.max_conn reached for url: https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-27/b-cover-ai.jpg"
+            "ok": true,
+            "http_status": 200
           },
           "verified_url": "https://smart-day-images.pages.dev/daily/2026-12-27/b-cover-ai.jpg"
         },
@@ -193,9 +192,8 @@
           },
           "github": {
             "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-27/voice-body2-ai.jpg",
-            "ok": false,
-            "http_status": 503,
-            "error": "503 Server Error: Backend.max_conn reached for url: https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2026-12-27/voice-body2-ai.jpg"
+            "ok": true,
+            "http_status": 200
           },
           "verified_url": "https://smart-day-images.pages.dev/daily/2026-12-27/voice-body2-ai.jpg"
         }
