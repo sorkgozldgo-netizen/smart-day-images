@@ -131,8 +131,9 @@ jobs:
               (slot, key, plan["posts"][slot]["images"][key])
               for slot in ("a", "b", "voice")
               for key in keys
+              if key in plan["posts"].get(slot, {}).get("images", {})
           ]
-          total = len(items)
+          total = 3 * len(keys)
 
           results = {}
 
