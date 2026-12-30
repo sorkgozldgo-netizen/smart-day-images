@@ -108,7 +108,37 @@ TOPICS = {
         "개인정보 유출 사칭 전화 대처법",
         "가짜 금융감독원 전화 구별법",
         "가짜 쇼핑몰 환불 문자 대처법",
-        "통신사 요금 미납 사칭 문자 예방법"
+        "통신사 요금 미납 사칭 문자 예방법",
+        "연말정산 환급 안내 사칭 문자 구별법",
+        "공항 수하물 보관료 요구 문자 대처법",
+        "아파트 관리비 연체 사칭 문자 예방법",
+        "결혼식 사진 공유 링크 사칭 문자 구별법",
+        "장례식장 조의금 계좌 변경 사기 예방법",
+        "대학 등록금 납부 계좌 변경 사기 대처법",
+        "전세계약 집주인 사칭 월세 송금 사기 예방법",
+        "택시 분실물 반환비 요구 전화 대처법",
+        "도서관 연체료 납부 사칭 문자 구별법",
+        "반려동물 실종 제보 사례금 사기 예방법",
+        "회사 대표 사칭 긴급 이체 요청 대처법",
+        "병원 진료비 환급 사칭 전화 구별법",
+        "공연 티켓 양도 보증금 사기 예방법",
+        "호텔 예약 취소 협박 결제 문자 대처법",
+        "무료 체험단 선입금 요구 사기 구별법",
+        "지역화폐 잔액 소멸 사칭 문자 예방법",
+        "전기 공급 중단 사칭 전화 대처법",
+        "보험금 미수령 안내 사칭 전화 구별법",
+        "자동차 검사 예약 사칭 문자 예방법",
+        "우체국 등기 수령 장소 변경 사칭 전화 대처법",
+        "법원 출석 요구 사칭 이메일 구별법",
+        "여권 재발급 수수료 사칭 문자 대처법",
+        "기부단체 후원금 계좌 사칭 사기 예방법",
+        "소상공인 단체 주문 대리 구매 사기 대처법",
+        "군인 사칭 물품 대납 요구 구별법",
+        "학원비 입금 계좌 변경 문자 확인 방법",
+        "고속도로 미납 통행료 납부 사칭 문자 구별법",
+        "주차 위반 차량 이동 요청 링크 대처법",
+        "항공권 환불 대행 사칭 전화 예방법",
+        "휴대폰 분실 위치 확인 사칭 문자 대처법"
     ]
 }
 
@@ -244,7 +274,7 @@ def load_history():
             )
 
             for row in rows:
-                if len(row) == 6:
+                if row and len(row) == 6:
                     history.append(row[1])
 
         except Exception as error:
@@ -393,27 +423,35 @@ def select_title(category, history, day):
         if valid_title(title, history):
             return title
 
+    # Search local alternatives before consuming any text inference.
+    if category == "보이스피싱":
+        for scenario in ("재난 구호금", "국민연금 미수령액", "세관 통관료", "도시가스 안전점검",
+                         "렌터카 사고 합의금", "건강보험료 정산", "온라인 강의 환불", "철도 승차권 취소"):
+            for angle in ("사칭 문자 링크 구별법", "사칭 전화로 인증번호를 요구할 때 대처법"):
+                title = f"{scenario} {angle}"
+                if valid_title(title, history):
+                    return title
+
     for attempt in range(3):
         try:
             prompt = (
                 f"카테고리: {category}\n"
                 f"현재 월: {day.month}월\n"
-                "구체적인 한국어 검색형 제목 하나를 작성한다.\n"
+                "매번 다른 상황에 맞춘 구체적인 한국어 검색형 제목을 5개 작성한다.\n"
                 "실제 존재하는 서비스나 생활 문제를 선택한다.\n"
                 "방법, 사용법, 대처법, 예방법 중 하나로 끝낸다.\n"
                 "보이스피싱은 피해 예방과 신고 중심이다.\n"
                 "수익 보장, 허위 기능, 범죄 실행 설명 금지.\n"
                 "기존 주제와 내용이 겹치면 안 된다.\n"
-                "TITLE: 제목 형식으로 한 줄만 출력한다.\n"
+                "각 줄마다 TITLE: 제목 형식으로만 출력한다.\n"
                 "기존 주제:\n"
                 + "\n".join(history[-120:])
             )
 
-            fields = parse_fields(call_ai(prompt))
-            title = fields.get("TITLE", "")
-
-            if valid_title(title, history):
-                return title
+            for line in call_ai(prompt).splitlines():
+                title = parse_fields(line).get("TITLE", "")
+                if valid_title(title, history):
+                    return title
 
         except Exception as error:
             print("Title warning:", str(error)[:150])
@@ -512,27 +550,12 @@ def generate_topics(day):
 
     cache = folder / "topics.json"
 
+    rows = [None] * 3
     if cache.exists():
-        rows = json.loads(
-            cache.read_text(encoding="utf-8")
-        )
-
-        if len(rows) != 3:
+        saved = json.loads(cache.read_text(encoding="utf-8"))
+        if not isinstance(saved, list) or len(saved) != 3:
             raise RuntimeError("Invalid cached topics")
-
-        if not all(len(row) == 6 for row in rows):
-            raise RuntimeError("Invalid cached structure")
-
-        # Retain cached titles, rebuild only the editorial scene plan. Never
-        # delete or regenerate existing JPEGs.
-        updated = [generate_content(row[0], row[1]) for row in rows]
-        if updated != rows:
-            temp = cache.with_suffix(".tmp")
-            temp.write_text(json.dumps(updated, ensure_ascii=False, indent=2) + "\n",
-                            encoding="utf-8")
-            temp.replace(cache)
-        print("Using saved topic titles and v2 scene plan")
-        return updated
+        rows = saved
 
     history = load_history()
 
@@ -553,21 +576,18 @@ def generate_topics(day):
         "보이스피싱"
     ]
 
-    rows = []
-
-    for category in categories:
-        title = select_title(
-            category, history, day
-        )
-
-        row = generate_content(
-            category, title
-        )
-
-        rows.append(row)
-        history.append(title)
-
-        print("Selected:", category, title)
+    for i, category in enumerate(categories):
+        try:
+            if rows[i] is not None:
+                category, title = rows[i][:2]
+            else:
+                title = select_title(category, history, day)
+            rows[i] = generate_content(category, title)
+            history.append(title)
+            print("Selected:", category, title)
+        except Exception as exc:
+            rows[i] = None
+            print(f"::warning::Topic {category} pending ({type(exc).__name__})")
 
     temp = cache.with_suffix(".tmp")
 
@@ -582,6 +602,6 @@ def generate_topics(day):
 
     temp.replace(cache)
 
-    print("AI TOPIC PLAN SUCCESS")
+    print("Topics available:", sum(bool(row) for row in rows))
 
     return rows
