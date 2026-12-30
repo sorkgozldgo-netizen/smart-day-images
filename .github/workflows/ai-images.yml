@@ -224,12 +224,14 @@ jobs:
               if len(rows) != 3:
                   raise RuntimeError("Three topics required")
 
-              if not all(len(row) == 6 for row in rows):
+              if not all(row is None or len(row) == 6 for row in rows):
                   raise RuntimeError("Invalid topic structure")
 
               print("Automatic topic planning completed")
 
+          requests_left = 9
           def generate(prompt, output):
+              global requests_left
               if valid_image(output):
                   print("Already exists:", output)
                   return
@@ -247,6 +249,9 @@ jobs:
                   " no detailed machinery or technical repair actions"
               )
 
+              if requests_left <= 0:
+                  raise RuntimeError("Daily batch stopped")
+              requests_left -= 1
               response = requests.post(
                   API,
                   headers=headers,
@@ -257,6 +262,8 @@ jobs:
                   timeout=180
               )
 
+              if response.status_code in (401, 402, 403, 429):
+                  requests_left = 0
               if not response.ok:
                   raise RuntimeError(
                       "Cloudflare HTTP "
@@ -302,44 +309,52 @@ jobs:
           posts = {}
 
           for j, slot in enumerate(slots):
-              category, title, p1, p2, p3, scenes = (
-                  rows[index * 3 + j]
-              )
+              if rows[index * 3 + j] is None:
+                  continue
+              try:
+                  category, title, p1, p2, p3, scenes = (
+                      rows[index * 3 + j]
+                  )
 
-              # Use safe v2 scenes even for legacy fixed titles when generating.
-              if len(scenes.split(";")) != len(keys):
-                  category, title, p1, p2, p3, scenes = generate_content(category, title)
-              prompts = [p.strip() for p in scenes.split(";")]
-              if len(prompts) != len(keys) or len(set(prompts)) != len(keys):
-                  raise RuntimeError("Three distinct photo prompts required")
+                  # Use safe v2 scenes even for legacy fixed titles when generating.
+                  if len(scenes.split(";")) != len(keys):
+                      category, title, p1, p2, p3, scenes = generate_content(category, title)
+                  prompts = [p.strip() for p in scenes.split(";")]
+                  if len(prompts) != len(keys) or len(set(prompts)) != len(keys):
+                      raise RuntimeError("Three distinct photo prompts required")
 
-              images = {}
-              reused_files = []
+                  images = {}
+                  reused_files = []
 
-              for k, key in enumerate(keys):
-                  output = folder / f"{slot}-{key}-ai.jpg"
+                  for k, key in enumerate(keys):
+                      output = folder / f"{slot}-{key}-ai.jpg"
 
-                  if valid_image(output):
-                      reused_files.append(key)
-                  generate(prompts[k], output)
+                      if valid_image(output):
+                          reused_files.append(key)
+                      generate(prompts[k], output)
 
-                  images[key] = BASE + output.as_posix()
+                      images[key] = BASE + output.as_posix()
 
-              posts[slot] = {
-                  "title": title,
-                  "category": category,
-                  "points": [p1, p2, p3],
-                  "images": images,
-                  "planned_scenes": dict(zip(keys, prompts)),
-                  "reused_existing_files": reused_files
-              }
+                  posts[slot] = {
+                      "title": title,
+                      "category": category,
+                      "points": [p1, p2, p3],
+                      "images": images,
+                      "planned_scenes": dict(zip(keys, prompts)),
+                      "reused_existing_files": reused_files
+                  }
+              except Exception as exc:
+                  print(f"::warning::{slot} photos pending ({type(exc).__name__})")
 
+          pending = [slot for slot in slots if slot not in posts]
           manifest = {
               "date": day.isoformat(),
               "image_source": SOURCE,
               "image_keys": keys,
               "planned_photo_policy": PHOTO_POLICY,
               "content_review_required": True,
+              "minimum_editorial_score": 80,
+              "pending_slots": pending,
               "posts": posts
           }
 
@@ -374,7 +389,7 @@ jobs:
                   + BASE + manifest_path.as_posix()
               )
 
-          print("All images generated")
+          print("Pending slots:", pending)
           PY
 
       - name: Save generated photos (including partial progress)
@@ -498,8 +513,9 @@ jobs:
               (slot, key, plan["posts"][slot]["images"][key])
               for slot in ("a", "b", "voice")
               for key in keys
+              if key in plan["posts"].get(slot, {}).get("images", {})
           ]
-          total = len(items)
+          total = 3 * len(keys)
 
           results = {}
 
