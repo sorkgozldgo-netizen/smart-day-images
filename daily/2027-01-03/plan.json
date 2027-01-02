@@ -31,7 +31,11 @@
         "body1": "Medium candid editorial photograph of a person preparing for an interview or professional meeting",
         "body2": "Distinct side-angle editorial photograph of a person arranging personal work materials"
       },
-      "reused_existing_files": []
+      "reused_existing_files": [
+        "cover",
+        "body1",
+        "body2"
+      ]
     },
     "voice": {
       "title": "결혼식 사진 공유 링크 사칭 문자 구별법",
@@ -51,100 +55,11 @@
         "body1": "Medium candid photograph of a Korean adult pausing a phone interaction and setting the device face down, a smartphone and plain notebook on a Korean home table",
         "body2": "Side view of a Korean adult calmly contacting legitimate support using a phone held to their ear, closed notebook on the table"
       },
-      "reused_existing_files": []
-    }
-  },
-  "verification": {
-    "checked_at": "2027-01-02T07:43:29.139417+00:00",
-    "verified_count": 6,
-    "total": 9,
-    "images": {
-      "a": {
-        "cover": {
-          "cloudflare": {
-            "url": "https://smart-day-images.pages.dev/daily/2027-01-03/a-cover-ai.jpg",
-            "ok": false,
-            "http_status": 404,
-            "error": "404 Client Error: Not Found for url: https://smart-day-images.pages.dev/daily/2027-01-03/a-cover-ai.jpg"
-          },
-          "github": {
-            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2027-01-03/a-cover-ai.jpg",
-            "ok": true,
-            "http_status": 200
-          },
-          "verified_url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2027-01-03/a-cover-ai.jpg"
-        },
-        "body1": {
-          "cloudflare": {
-            "url": "https://smart-day-images.pages.dev/daily/2027-01-03/a-body1-ai.jpg",
-            "ok": false,
-            "http_status": 404,
-            "error": "404 Client Error: Not Found for url: https://smart-day-images.pages.dev/daily/2027-01-03/a-body1-ai.jpg"
-          },
-          "github": {
-            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2027-01-03/a-body1-ai.jpg",
-            "ok": true,
-            "http_status": 200
-          },
-          "verified_url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2027-01-03/a-body1-ai.jpg"
-        },
-        "body2": {
-          "cloudflare": {
-            "url": "https://smart-day-images.pages.dev/daily/2027-01-03/a-body2-ai.jpg",
-            "ok": false,
-            "http_status": 404,
-            "error": "404 Client Error: Not Found for url: https://smart-day-images.pages.dev/daily/2027-01-03/a-body2-ai.jpg"
-          },
-          "github": {
-            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2027-01-03/a-body2-ai.jpg",
-            "ok": true,
-            "http_status": 200
-          },
-          "verified_url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2027-01-03/a-body2-ai.jpg"
-        }
-      },
-      "voice": {
-        "cover": {
-          "cloudflare": {
-            "url": "https://smart-day-images.pages.dev/daily/2027-01-03/voice-cover-ai.jpg",
-            "ok": false,
-            "http_status": 404,
-            "error": "404 Client Error: Not Found for url: https://smart-day-images.pages.dev/daily/2027-01-03/voice-cover-ai.jpg"
-          },
-          "github": {
-            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2027-01-03/voice-cover-ai.jpg",
-            "ok": true,
-            "http_status": 200
-          },
-          "verified_url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2027-01-03/voice-cover-ai.jpg"
-        },
-        "body1": {
-          "cloudflare": {
-            "url": "https://smart-day-images.pages.dev/daily/2027-01-03/voice-body1-ai.jpg",
-            "ok": true,
-            "http_status": 200
-          },
-          "github": {
-            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2027-01-03/voice-body1-ai.jpg",
-            "ok": true,
-            "http_status": 200
-          },
-          "verified_url": "https://smart-day-images.pages.dev/daily/2027-01-03/voice-body1-ai.jpg"
-        },
-        "body2": {
-          "cloudflare": {
-            "url": "https://smart-day-images.pages.dev/daily/2027-01-03/voice-body2-ai.jpg",
-            "ok": true,
-            "http_status": 200
-          },
-          "github": {
-            "url": "https://raw.githubusercontent.com/sorkgozldgo-netizen/smart-day-images/main/daily/2027-01-03/voice-body2-ai.jpg",
-            "ok": true,
-            "http_status": 200
-          },
-          "verified_url": "https://smart-day-images.pages.dev/daily/2027-01-03/voice-body2-ai.jpg"
-        }
-      }
+      "reused_existing_files": [
+        "cover",
+        "body1",
+        "body2"
+      ]
     }
   }
 }
